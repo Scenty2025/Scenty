@@ -113,8 +113,8 @@ function listenProducts() {
 }
 
 window.updateTypeBadge = function(val) {
-  const labels = {featured:'✦ PPG Featured',ladies:'🌸 Ladies',gentlemen:'🖤 Gentlemen',unisex:'👥 Unisex',drops:'⚡ Drops','bath-body':'🫧 Bath & Body',rollers:'🌀 Rollers',misk:'🌼 Musk',custom:'Custom Dupe',original:'🎨 Original'};
-  const colors = {featured:'var(--pink)',ladies:'#ff6b8a',gentlemen:'#aaa',unisex:'#3DBFAE',drops:'#c8a200','bath-body':'#3DA0E8',rollers:'#8B5CF6',misk:'#8B5E3C',custom:'var(--purple)',original:'var(--green)'};
+  const labels = {featured:'✦ PPG Featured',ladies:'🌸 Ladies',gentlemen:'🖤 Gentlemen',unisex:'👥 Unisex',drops:'⚡ Drops','bath-body':'🫧 Bath & Body','body-splash':'🫧 Body Splash',rollers:'🌀 Rollers',misk:'🌼 Musk',custom:'Custom Dupe',original:'🎨 Original'};
+  const colors = {featured:'var(--pink)',ladies:'#ff6b8a',gentlemen:'#aaa',unisex:'#3DBFAE',drops:'#c8a200','bath-body':'#3DA0E8','body-splash':'#9B7BFF',rollers:'#8B5CF6',misk:'#8B5E3C',custom:'var(--purple)',original:'var(--green)'};
   const el = document.getElementById('typeBadgePreview');
   if(el){ el.textContent = 'Selected: ' + (labels[val]||val); el.style.color = colors[val]||'var(--pink)'; }
 };
@@ -125,12 +125,12 @@ window.selectType = function(val, btn) {
 };
 
 // Category color config used by the multi-select buttons, table badges, etc.
-window._typeColors = {featured:'var(--pink)',ladies:'#ff6b8a',gentlemen:'#aaa',unisex:'#3DBFAE',drops:'#c8a200',dupes:'var(--purple)',creation:'var(--green)','bath-body':'#3DA0E8',rollers:'#8B5CF6',misk:'#8B5E3C',custom:'var(--purple)',original:'var(--green)'};
-window._typeBorders = {featured:'var(--pink)',ladies:'#ff6b8a',gentlemen:'#888',unisex:'#3DBFAE',drops:'#c8a200',dupes:'var(--purple)',creation:'var(--green)','bath-body':'#3DA0E8',rollers:'#8B5CF6',misk:'#8B5E3C',custom:'var(--purple)',original:'var(--green)'};
-window._typeBgs = {featured:'rgba(255,95,174,0.15)',ladies:'rgba(255,107,138,0.15)',gentlemen:'rgba(150,150,150,0.15)',unisex:'rgba(61,191,174,0.15)',drops:'rgba(200,162,0,0.15)',dupes:'rgba(192,132,232,0.15)',creation:'rgba(210,213,4,0.15)','bath-body':'rgba(61,160,232,0.15)',rollers:'rgba(139,92,246,0.15)',misk:'rgba(139,94,60,0.15)',custom:'rgba(192,132,232,0.15)',original:'rgba(210,213,4,0.15)'};
-window._typeLabelsShort = {featured:'✦ PPG',ladies:'🌸 Ladies',gentlemen:'🖤 Gents',unisex:'👥 Unisex',drops:'⚡ Drops',dupes:'🌸 Dupes',creation:'🎨 Creation','bath-body':'🫧 Bath & Body',rollers:'🌀 Rollers',misk:'🌼 Musk',custom:'Custom',original:'🎨 Original'};
-window._typeLabelsLong = {featured:'✦ PPG Featured',ladies:'🌸 Ladies',gentlemen:'🖤 Gentlemen',unisex:'👥 Unisex',drops:'⚡ Drop',dupes:'🌸 Dupes',creation:'🎨 Creation','bath-body':'🫧 Bath & Body',rollers:'🌀 Rollers',misk:'🌼 Musk',custom:'Custom Dupe',original:'🎨 Original'};
-window._typeBadgeClass = {featured:'type-ppg',ladies:'type-ladies',gentlemen:'type-gentlemen',unisex:'type-unisex',drops:'type-drops',dupes:'type-custom',creation:'type-original','bath-body':'type-unisex',rollers:'type-custom',misk:'type-original',custom:'type-custom',original:'type-original'};
+window._typeColors = {featured:'var(--pink)',ladies:'#ff6b8a',gentlemen:'#aaa',unisex:'#3DBFAE',drops:'#c8a200',dupes:'var(--purple)',creation:'var(--green)','bath-body':'#3DA0E8','body-splash':'#9B7BFF',rollers:'#8B5CF6',misk:'#8B5E3C',custom:'var(--purple)',original:'var(--green)'};
+window._typeBorders = {featured:'var(--pink)',ladies:'#ff6b8a',gentlemen:'#888',unisex:'#3DBFAE',drops:'#c8a200',dupes:'var(--purple)',creation:'var(--green)','bath-body':'#3DA0E8','body-splash':'#9B7BFF',rollers:'#8B5CF6',misk:'#8B5E3C',custom:'var(--purple)',original:'var(--green)'};
+window._typeBgs = {featured:'rgba(255,95,174,0.15)',ladies:'rgba(255,107,138,0.15)',gentlemen:'rgba(150,150,150,0.15)',unisex:'rgba(61,191,174,0.15)',drops:'rgba(200,162,0,0.15)',dupes:'rgba(192,132,232,0.15)',creation:'rgba(210,213,4,0.15)','bath-body':'rgba(61,160,232,0.15)','body-splash':'rgba(155,123,255,0.15)',rollers:'rgba(139,92,246,0.15)',misk:'rgba(139,94,60,0.15)',custom:'rgba(192,132,232,0.15)',original:'rgba(210,213,4,0.15)'};
+window._typeLabelsShort = {featured:'✦ PPG',ladies:'🌸 Ladies',gentlemen:'🖤 Gents',unisex:'👥 Unisex',drops:'⚡ Drops',dupes:'🌸 Dupes',creation:'🎨 Creation','bath-body':'🫧 Bath & Body','body-splash':'🫧 Body Splash',rollers:'🌀 Rollers',misk:'🌼 Musk',custom:'Custom',original:'🎨 Original'};
+window._typeLabelsLong = {featured:'✦ PPG Featured',ladies:'🌸 Ladies',gentlemen:'🖤 Gentlemen',unisex:'👥 Unisex',drops:'⚡ Drop',dupes:'🌸 Dupes',creation:'🎨 Creation','bath-body':'🫧 Bath & Body','body-splash':'🫧 Body Splash',rollers:'🌀 Rollers',misk:'🌼 Musk',custom:'Custom Dupe',original:'🎨 Original'};
+window._typeBadgeClass = {featured:'type-ppg',ladies:'type-ladies',gentlemen:'type-gentlemen',unisex:'type-unisex',drops:'type-drops',dupes:'type-custom',creation:'type-original','bath-body':'type-unisex','body-splash':'type-unisex',rollers:'type-custom',misk:'type-original',custom:'type-custom',original:'type-original'};
 
 // Returns a product's categories as an array, falling back to the legacy single `type` field
 // for products saved before multi-category support existed.
@@ -171,6 +171,22 @@ window.toggleType = function(val, btn) {
   window._selectedTypes = selected;
   document.getElementById('pType').value = selected.join(',');
   window.renderTypeButtons();
+};
+
+window.selectGender = function(val) {
+  document.getElementById('pGender').value = val || '';
+  const colors = {female:'#FF5FAE', male:'#3DA0E8', unisex:'#9B7BFF', '':'#9aa0a6', none:'#9aa0a6'};
+  if (val === 'both') val = 'unisex'; // older products saved it as 'both'
+  document.querySelectorAll('.gender-btn').forEach(b => {
+    const on = (b.dataset.gender || '') === (val || '');
+    const c = colors[b.dataset.gender || ''];
+    if (on) {
+      const r = parseInt(c.slice(1,3),16), g = parseInt(c.slice(3,5),16), bl = parseInt(c.slice(5,7),16);
+      b.style.background = 'rgba('+r+','+g+','+bl+',0.15)'; b.style.color = c; b.style.border = '2px solid ' + c;
+    } else {
+      b.style.background = 'rgba(100,100,100,0.08)'; b.style.color = '#aaa'; b.style.border = '2px solid rgba(255,255,255,0.1)';
+    }
+  });
 };
 
 window.selectUsageTime = function(val, btn) {
@@ -245,6 +261,7 @@ window.saveProduct = async function() {
   const categories = (document.getElementById("pType").value||'featured').split(',').map(function(s){return s.trim();}).filter(Boolean);
   const type = categories[0]; // legacy single-category field, kept for backward compatibility
   const usageTime = document.getElementById("pUsageTime").value || null;
+  const gender = document.getElementById("pGender").value || null;
   console.log("💾 Saving product with categories:", categories, "usageTime:", usageTime);
 
   if (!name || !shortName || !desc_en || !desc_ar || !price) { showToast("⚠️ Fill all required fields"); return; }
@@ -292,17 +309,35 @@ window.saveProduct = async function() {
     if(_pnBase) perfumeNotes.base = _pnBase;
     const data = { name, shortName, desc_en, desc_ar, tags, price, originalPrice: originalPrice||null, size, color, bgGrad, type, categories, bestSeller, soldOut, soldOutSizes: soldOutSizes, lowStock, isNew, countdownId: document.getElementById("pCountdownSelect").value || null, usageTime, imageData: imageData||null, images: images.length ? images : [], coverImage: window._coverImg || null, illustrationUrl: window._illustImg || null,
       galleryImages: (document.getElementById('pGalleryImages').value||'').split('\n').map(s=>s.trim()).filter(Boolean), sizeImages: sizeImagesObj, sizePrices: sizePrices, sizeOriginalPrices: sizeOriginalPrices, realPhotoImages: realPhotoImages, perfumeNotes: perfumeNotes, relatedProductIds: relatedProductIds, offer: offer, updatedAt: serverTimestamp() };
+    if (gender) data.gender = gender; // only sent when chosen, so ordinary saves never carry the new field
     // Log estimated size for debugging
     const _sz = JSON.stringify(data).length;
     console.log('💾 Doc size estimate:', Math.round(_sz/1024)+'KB', '/ 1024KB limit');
     if(_sz > 900000) { alert('❌ Document too large: '+Math.round(_sz/1024)+'KB — remove some images before saving.'); saveBtn.textContent="Save Product"; saveBtn.disabled=false; return; }
-    if (window._editingFirestoreId) {
-      await setDoc(doc(db, "products", window._editingFirestoreId), data);
-      showToast("✅ Product updated!");
-    } else {
-      data.createdAt = serverTimestamp();
-      await addDoc(collection(db, "products"), data);
-      showToast("✅ Product added!");
+    const _isEdit = !!window._editingFirestoreId;
+    if (!_isEdit) data.createdAt = serverTimestamp();
+    const _write = async (d) => {
+      if (_isEdit) await setDoc(doc(db, "products", window._editingFirestoreId), d);
+      else await addDoc(collection(db, "products"), d);
+    };
+    try {
+      await _write(data);
+      showToast(_isEdit ? "✅ Product updated!" : "✅ Product added!");
+    } catch (werr) {
+      // If Firestore rules reject the new "gender" field, still save the product and tell the owner
+      if (data.gender && werr && (werr.code === "permission-denied" || /permission/i.test(werr.message || ""))) {
+        let _saved = false;
+        if (data.gender === "unisex") {
+          // some rule sets only know the older value name, so try that before giving up on the icon
+          try { await _write(Object.assign({}, data, { gender: "both" })); _saved = true; showToast(_isEdit ? "✅ Product updated!" : "✅ Product added!"); } catch (e2) {}
+        }
+        if (!_saved) {
+        const d2 = Object.assign({}, data); delete d2.gender;
+        await _write(d2);
+        showToast("⚠️ Saved, but the gender icon was NOT saved");
+        alert("The product was saved, but Firestore blocked the new 'gender' field (Missing or insufficient permissions).\n\nOpen Firebase → Firestore → Rules and allow the field 'gender' on the products collection, then save this product again.");
+        }
+      } else { throw werr; }
     }
     closeModal();
   } catch(e) {
@@ -360,6 +395,7 @@ window.openEdit = function(firestoreId) {
   document.getElementById("pColor").value = p.color;
   document.getElementById("pUsageTime").value = p.usageTime || "";
   window.setSelectedTypes(window.productCategories(p));
+  window.selectGender(p.gender || "");
   if(p.usageTime) {
     const usageBtn = document.querySelector(`.usage-time-btn[data-usage="${p.usageTime}"]`);
     if(usageBtn) window.selectUsageTime(p.usageTime, usageBtn);
@@ -499,7 +535,7 @@ window.searchProducts = function(q) { renderProducts(q); };
 function updateAll() {
   const tot = products.length;
   const feat = products.filter(p => window.productCategories(p).includes("featured")).length;
-  const cust = products.filter(p => { const c = window.productCategories(p); return c.includes("ladies")||c.includes("gentlemen")||c.includes("unisex")||c.includes("drops")||c.includes("dupes")||c.includes("creation")||c.includes("bath-body"); }).length;
+  const cust = products.filter(p => { const c = window.productCategories(p); return c.includes("ladies")||c.includes("gentlemen")||c.includes("unisex")||c.includes("drops")||c.includes("dupes")||c.includes("creation")||c.includes("bath-body")||c.includes("body-splash"); }).length;
   animCount("sTotalProducts", tot);
   animCount("sFeatured", feat);
   animCount("sCustom", cust);
@@ -574,7 +610,7 @@ window.loadAnalytics = async function() {
 
     // Section popularity
     const sectionCounts = {};
-    const sectionLabels = { hero:'Hero', 'best-seller':'Best Sellers', collection:'Pick Your Power', 'shop-all':'Shop All', ladies:'Ladies', gentlemen:'Gentlemen', unisex:'Unisex', drops:'Drops', 'bath-body':'Bath & Body', rollers:'Rollers', misk:'Musk' };
+    const sectionLabels = { hero:'Hero', 'best-seller':'Best Sellers', collection:'Pick Your Power', 'shop-all':'Shop All', ladies:'Ladies', gentlemen:'Gentlemen', unisex:'Unisex', drops:'Drops', 'bath-body':'Bath & Body', 'body-splash':'Body Splash', rollers:'Rollers', misk:'Musk' };
     visits.forEach(v => { (v.sectionsViewed||[]).forEach(s => { sectionCounts[s] = (sectionCounts[s]||0) + 1; }); });
     const topSections = Object.entries(sectionCounts).sort((a,b) => b[1]-a[1]);
     const maxSec = topSections[0]?.[1] || 1;
@@ -704,6 +740,56 @@ window.saveShippingThreshold = async function(){
   try{
     await setDoc(doc(db,'settings','shipping'), { freeShippingEnabled: enabled, freeShippingThreshold: threshold||0 }, { merge:true });
     showToast(enabled ? '✅ Flash sale free shipping enabled!' : '✅ Saved (disabled)');
+  }catch(e){ showToast('❌ Error: '+e.message); }
+};
+
+// ===== AUTO "BEFORE SALE" PRICES =====
+window.autoOriginalPrices = async function(mode){
+  const pct  = parseFloat(document.getElementById('autoOrigPct').value)||0;
+  const step = parseInt(document.getElementById('autoOrigRound').value)||1;
+  if(mode!=='clear' && pct<=0){ showToast('❌ Enter a mark-up % above 0'); return; }
+  const calc = function(price){
+    let o = Math.round(price*(1+pct/100)/step)*step;
+    if(o<=price) o = price+step;
+    return o;
+  };
+  const updates = [];
+  products.forEach(function(p){
+    const upd = {};
+    if(mode==='clear'){
+      if(p.originalPrice || (p.sizeOriginalPrices && Object.keys(p.sizeOriginalPrices).length)){
+        upd.originalPrice = null; upd.sizeOriginalPrices = {};
+      }
+    } else {
+      const sizeOrig = Object.assign({}, p.sizeOriginalPrices||{});
+      let changed = false;
+      if(p.price>0 && (mode==='all' || !p.originalPrice)){
+        const v = calc(p.price);
+        if(v!==p.originalPrice){ upd.originalPrice = v; changed = true; }
+      }
+      Object.keys(p.sizePrices||{}).forEach(function(k){
+        const sp = parseInt(p.sizePrices[k]);
+        if(sp>0 && (mode==='all' || !sizeOrig[k])){
+          const v = calc(sp);
+          if(sizeOrig[k]!==v){ sizeOrig[k] = v; changed = true; }
+        }
+      });
+      if(changed) upd.sizeOriginalPrices = sizeOrig;
+    }
+    if(Object.keys(upd).length) updates.push({id:p.firestoreId, upd:upd});
+  });
+  if(!updates.length){ showToast('Nothing to change'); return; }
+  const msg = mode==='clear'
+    ? 'Remove the "before sale" price from '+updates.length+' product(s)?'
+    : 'Set "before sale" prices (+'+pct+'%, rounded to '+step+' EGP) on '+updates.length+' product(s)?'+(mode==='all'?' Existing ones will be overwritten.':'');
+  if(!confirm(msg)) return;
+  try{
+    for(let i=0;i<updates.length;i+=400){
+      const batch = writeBatch(db);
+      updates.slice(i,i+400).forEach(function(u){ batch.update(doc(db,'products',u.id), Object.assign({}, u.upd, {updatedAt: serverTimestamp()})); });
+      await batch.commit();
+    }
+    showToast('✅ Updated '+updates.length+' product(s)');
   }catch(e){ showToast('❌ Error: '+e.message); }
 };
 
@@ -1546,6 +1632,7 @@ window.loadAdminOrders = async function() {
         ${warnBanner}
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
           <div>
+            ${o.orderNumber ? `<div style="display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--pink);border-radius:999px;padding:3px 12px;margin-bottom:6px;letter-spacing:.5px;">#${o.orderNumber}</div>` : ''}
             <div style="font-size:15px;font-weight:900;color:var(--text);">${o.name || '—'}</div>
             <div style="font-size:12px;color:var(--muted);margin-top:2px;">${o.phone || ''} · ${o.city || ''}</div>
             <div style="font-size:12px;color:var(--muted);margin-top:2px;">${o.address || ''}</div>
@@ -1573,6 +1660,29 @@ window.loadAdminOrders = async function() {
   } catch (e) {
     wrap.innerHTML = `<div style="text-align:center;padding:48px;color:#ff4a6b;font-size:13px;font-weight:700">Error loading orders: ${e.message}</div>`;
   }
+};
+
+// Gives every order without a number the next number, oldest first (1001, 1002, ...)
+window.numberOldOrders = async function() {
+  try {
+    const snap = await getDocs(query(collection(db, 'orders'), orderBy('createdAt', 'asc')));
+    const all = snap.docs.map(d => ({ ref: d.ref, ...d.data() }));
+    const missing = all.filter(o => !o.orderNumber);
+    if (!missing.length) { alert('All orders already have a number ✅'); return; }
+    const counterRef = doc(db, 'settings', 'orderCounter');
+    const cSnap = await getDoc(counterRef);
+    const counterNext = (cSnap.exists() && Number(cSnap.data().next)) || 1001;
+    const maxExisting = all.reduce((m, o) => Math.max(m, Number(o.orderNumber) || 0), 0);
+    let n = Math.max(counterNext, maxExisting + 1);
+    if (!confirm('Number ' + missing.length + ' order(s) starting from #' + n + ' (oldest first)?')) return;
+    for (let i = 0; i < missing.length; i += 400) {
+      const batch = writeBatch(db);
+      missing.slice(i, i + 400).forEach(o => { batch.update(o.ref, { orderNumber: n++ }); });
+      await batch.commit();
+    }
+    await setDoc(counterRef, { next: n }, { merge: true });
+    loadAdminOrders();
+  } catch (e) { alert('Error: ' + e.message); }
 };
 
 window.markOrderSynced = async function(id) {
@@ -1959,7 +2069,10 @@ tr:hover td{background:rgba(255,255,255,0.03);}
     <div class="panel" id="panel-orders">
       <div class="panel-head">
         <div><div class="panel-head-title">Orders</div><div class="panel-head-sub">مصدر موثوق لاتقلق</div></div>
-        <button class="add-btn" onclick="loadAdminOrders()">🔄 تحديث</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="add-btn" onclick="numberOldOrders()" title="Give a number to every order that doesn't have one yet">🔢 Number old orders</button>
+          <button class="add-btn" onclick="loadAdminOrders()">🔄 تحديث</button>
+        </div>
       </div>
       <div id="ordersListWrap"><div style="text-align:center;padding:48px;color:var(--muted);font-size:13px;font-weight:700">Loading orders…</div></div>
     </div>
@@ -1983,6 +2096,7 @@ tr:hover td{background:rgba(255,255,255,0.03);}
           <button class="table-filter-btn" onclick="tableFilter('drops',this)">⚡ Drops</button>
           <button class="table-filter-btn" onclick="tableFilter('dupes',this)">🌸 Dupes</button>
           <button class="table-filter-btn" onclick="tableFilter('creation',this)">🎨 Creation</button>
+          <button class="table-filter-btn" onclick="tableFilter('body-splash',this)">🫧 Body Splash</button>
           <button class="table-filter-btn" onclick="tableFilter('rollers',this)">🌀 Rollers</button>
           <button class="table-filter-btn" onclick="tableFilter('misk',this)">🌼 Musk</button>
         </div>
@@ -2121,6 +2235,19 @@ tr:hover td{background:rgba(255,255,255,0.03);}
             </div>
           </div>
           <button class="add-btn" style="margin:14px 0 0;height:44px;" onclick="saveChargeHigher()">Save</button>
+        </div>
+
+        <!-- AUTO "BEFORE SALE" PRICES -->
+        <div class="settings-card" style="grid-column:1/-1;">
+          <div class="settings-card-title">🏷️ Auto "Before Sale" prices</div>
+          <div class="settings-card-sub">Sets the crossed-out price on every product (and every size) from its current price, so you don't type them one by one. Example: price 499 + 20% → crossed-out 600.</div>
+          <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:10px;">
+            <div class="mf-group" style="margin:0;"><label class="mf-label">Mark-up %</label><input class="mf-input" id="autoOrigPct" type="number" value="20" min="1" style="width:110px;"></div>
+            <div class="mf-group" style="margin:0;"><label class="mf-label">Round to nearest</label><select class="mf-input" id="autoOrigRound" style="width:130px;"><option value="1">1 EGP</option><option value="10">10 EGP</option><option value="50" selected>50 EGP</option><option value="100">100 EGP</option></select></div>
+            <button class="add-btn" style="margin:0;height:44px;" onclick="autoOriginalPrices('fill')">Fill missing only</button>
+            <button class="add-btn" style="margin:0;height:44px;" onclick="autoOriginalPrices('all')">Recalculate all</button>
+            <button class="add-btn" style="margin:0;height:44px;background:#3a2a2a;" onclick="autoOriginalPrices('clear')">Remove all</button>
+          </div>
         </div>
 
         <!-- PROMO CODES CARD -->
@@ -2642,6 +2769,7 @@ tr:hover td{background:rgba(255,255,255,0.03);}
             <button type="button" onclick="toggleType('dupes',this)" class="type-sel-btn" data-type="dupes" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;">🌸 Dupes</button>
             <button type="button" onclick="toggleType('creation',this)" class="type-sel-btn" data-type="creation" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;">🎨 Creation</button>
             <button type="button" onclick="toggleType('bath-body',this)" class="type-sel-btn" data-type="bath-body" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;">🫧 Bath & Body</button>
+            <button type="button" onclick="toggleType('body-splash',this)" class="type-sel-btn" data-type="body-splash" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;">🫧 Body Splash</button>
             <button type="button" onclick="toggleType('rollers',this)" class="type-sel-btn" data-type="rollers" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;">🌀 Rollers</button>
             <button type="button" onclick="toggleType('misk',this)" class="type-sel-btn" data-type="misk" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;">🌼 Musk</button>
           </div>
@@ -2734,6 +2862,17 @@ tr:hover td{background:rgba(255,255,255,0.03);}
           <button type="button" onclick="selectUsageTime('both',this)" class="usage-time-btn" data-usage="both" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:10px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;">✨ Both</button>
         </div>
         <input type="hidden" id="pUsageTime" value="">
+      </div>
+      <div class="mf-group">
+        <label class="mf-label">Made For (icon next to the product name — Auto follows the Ladies / Gentlemen / Unisex category)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <button type="button" onclick="selectGender('female')" class="gender-btn" data-gender="female" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:10px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;">♀ Female</button>
+          <button type="button" onclick="selectGender('male')" class="gender-btn" data-gender="male" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:10px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;">♂ Male</button>
+          <button type="button" onclick="selectGender('unisex')" class="gender-btn" data-gender="unisex" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:10px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;">⚥ Unisex</button>
+          <button type="button" onclick="selectGender('')" class="gender-btn" data-gender="" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:10px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;">✨ Auto (from category)</button>
+          <button type="button" onclick="selectGender('none')" class="gender-btn" data-gender="none" style="background:rgba(100,100,100,0.08);color:#aaa;border:2px solid rgba(255,255,255,0.1);padding:10px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;">✕ None (hide)</button>
+        </div>
+        <input type="hidden" id="pGender" value="">
       </div>
       <div class="mf-group">
         <label class="mf-label">🖼️ Cover Image <span style="font-size:11px;color:var(--muted);font-weight:600;">(shown by default on the storefront — hovering swaps to Photo 1 below)</span></label>
@@ -2986,6 +3125,7 @@ window.openAddModal = function(){
   document.getElementById("pSize").value="50ml";
   document.getElementById("pColor").value="#FF7EB8";
   window.setSelectedTypes(['featured']);
+  window.selectGender("");
   updateColorPrev("#FF7EB8"); window._imgSlots=[null,null,null,null]; window._realPhotoFlags={}; for(var _rs=0;_rs<4;_rs++){try{window.removeImgSlot(_rs);}catch(e){}};
   try{window.removeCoverImg();}catch(e){}
   try{window.removeIllustImg();}catch(e){}
