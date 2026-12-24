@@ -257,6 +257,7 @@ nav.scrolled{background:rgba(255,250,248,0.97);box-shadow:0 4px 40px var(--shado
   .mm-panel.open{transform:translateY(0);opacity:1;pointer-events:auto;}
   .mm-panel a{display:flex;align-items:center;justify-content:space-between;padding:15px 4px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--dark);border-bottom:1px solid #f1e3ea;cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .mm-panel a:last-child{border-bottom:0;}
+  .mm-panel a.mm-shopall{color:var(--pink-dark);}
   .mm-panel a::after{content:'›';font-size:22px;line-height:1;color:var(--pink);}
   .mm-panel a:active{color:var(--pink-dark);}
 }
@@ -572,9 +573,14 @@ nav.scrolled{background:rgba(255,250,248,0.97);box-shadow:0 4px 40px var(--shado
 .filter-btn{padding:10px 26px;border-radius:50px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:3px solid var(--dark);transition:all 0.2s;font-family:'Nunito',sans-serif;background:white;}
 .filter-btn.active,.filter-btn:hover{background:var(--dark);color:white;transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink);}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;}
+/* home page Shop All = two cards (Ladies + Gentlemen), centered */
+#shopGrid.shop-grid{grid-template-columns:repeat(2,minmax(260px,340px));justify-content:center;gap:28px;}
 @keyframes hbTargetPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,95,174,0);}30%{box-shadow:0 0 0 6px rgba(255,95,174,0.55);}}
 .hb-target-pulse{animation:hbTargetPulse 0.6s ease-in-out 2;border-radius:inherit;}
 .shop-grid.ppg-section-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;}
+/* home category sections: 4 cards across the full page width on desktop, starting right under the title */
+@media(min-width:1100px){.shop-grid.ppg-section-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(min-width:769px) and (max-width:1099px){.shop-grid.ppg-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .section-show-more-wrap{display:none;text-align:center;margin-top:32px;}
 .section-show-more-btn{font-family:'Nunito',sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;padding:12px 34px;border-radius:50px;border:2.5px solid var(--dark);background:white;color:var(--dark);cursor:pointer;transition:all 0.2s ease;}
 .section-show-more-btn:hover{background:var(--dark);color:white;}
@@ -838,8 +844,13 @@ footer::before{content:'SCENTY';font-family:'Bangers',cursive;font-size:clamp(80
 .pdp-gender-icons{display:flex;gap:10px;align-items:center;}
 .gender-icon{height:46px;display:flex;align-items:center;cursor:default;transition:transform .25s ease;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.12));}
 .gender-icon:hover{transform:scale(1.12) rotate(-6deg);}
+.gender-icon{gap:8px;}
 .gender-icon img{height:100%;width:auto;display:block;}
-@media(max-width:768px){.gender-icon{height:40px;}}
+.gender-label{font-family:'Bangers',cursive;font-size:19px;letter-spacing:1.5px;line-height:1;white-space:nowrap;text-shadow:1px 1px 0 rgba(0,0,0,0.08);}
+.gender-icon.female .gender-label{color:#FF5FAE;}
+.gender-icon.male .gender-label{color:#3DA0E8;}
+.gender-icon.unisex .gender-label{color:#9B7BFF;}
+@media(max-width:768px){.gender-icon{height:40px;gap:6px;}.gender-label{font-size:16px;}}
 /* Floating "Go to reviews" button (bottom-left of the product page) */
 .pdp-review-jump{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:260;opacity:0;pointer-events:none;transform:translateY(14px);display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;border:2px solid #111;background:var(--pink);color:#fff;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;letter-spacing:.4px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 #111;transition:transform .2s ease,opacity .25s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent;}
 .pdp-review-jump:hover{box-shadow:5px 5px 0 #111;}
@@ -1489,10 +1500,21 @@ html.pdp-restoring #pdpBootOverlay{display:flex;}
   .cd-float-label{font-size:9px;max-width:100px;}
   .cd-float-timer{font-size:10px;}
 }
+/* COMMUNITY (Facebook group) FLOAT ICON — Scenty style: pink, black outline, hard shadow */
+.community-float-btn{position:fixed;bottom:94px;right:31px;width:44px;height:44px;border-radius:50%;background:var(--pink);border:2.5px solid #111;box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 #111;z-index:150;text-decoration:none;transition:transform 0.2s ease,box-shadow 0.2s ease;-webkit-tap-highlight-color:transparent;animation:communityWiggle 4.5s ease-in-out infinite;}
+.community-float-btn:hover{transform:translate(-1px,-3px) rotate(-6deg);box-shadow:5px 6px 0 #111;animation:none;}
+.community-float-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111;animation:none;}
+.community-float-btn svg{width:24px;height:24px;display:block;overflow:visible;}
+.community-float-btn::before{content:'Join the community!';position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%) rotate(-3deg) translateX(6px);background:#fff;color:#111;border:2px solid #111;font-family:'Bangers',cursive;font-size:15px;letter-spacing:1.5px;padding:4px 12px;border-radius:999px;white-space:nowrap;box-shadow:2px 2px 0 var(--pink);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;}
+.community-float-btn:hover::before{opacity:1;transform:translateY(-50%) rotate(-3deg) translateX(0);}
+@keyframes communityWiggle{0%,86%,100%{transform:rotate(0);}89%{transform:rotate(-10deg);}92%{transform:rotate(9deg);}95%{transform:rotate(-6deg);}98%{transform:rotate(3deg);}}
 @keyframes waPulse{0%,100%{box-shadow:0 8px 24px rgba(37,211,102,0.45);}50%{box-shadow:0 8px 24px rgba(37,211,102,0.45),0 0 0 8px rgba(37,211,102,0.15);}}
 @media(max-width:600px){
   .wa-float-btn{width:52px;height:52px;bottom:16px;right:16px;}
   .wa-float-btn svg{width:27px;height:27px;}
+  .community-float-btn{width:40px;height:40px;bottom:78px;right:22px;box-shadow:2px 2px 0 #111;}
+  .community-float-btn svg{width:22px;height:22px;}
+  .community-float-btn::before{display:none;}
 }
 </style>
 <script>
@@ -1612,11 +1634,12 @@ html.pdp-restoring #pdpBootOverlay{display:flex;}
 </nav>
 <div class="mm-backdrop" id="mmBackdrop" onclick="closeMobileMenu()"></div>
 <div class="mm-panel" id="mobileMenu" role="menu" aria-label="Categories">
-  <a role="menuitem" onclick="mmGo('ladies')">Ladies</a>
-  <a role="menuitem" onclick="mmGo('gentlemen')">Gentlemen</a>
-  <a role="menuitem" onclick="mmGo('unisex')">Unisex</a>
-  <a role="menuitem" onclick="mmGo('dupes')">Dupes</a>
-  <a role="menuitem" onclick="mmGo('creation')">Creation</a>
+  <a role="menuitem" onclick="mmShop('all')" class="mm-shopall">Shop All</a>
+  <a role="menuitem" onclick="mmShop('ladies')">Ladies</a>
+  <a role="menuitem" onclick="mmShop('gentlemen')">Gentlemen</a>
+  <a role="menuitem" onclick="mmShop('unisex')">Unisex</a>
+  <a role="menuitem" onclick="mmShop('dupes')">Dupes</a>
+  <a role="menuitem" onclick="mmShop('creation')">Creation</a>
 </div>
 
 <!-- CONSUMER TIP STRIP -->
@@ -4169,9 +4192,9 @@ AE:'United Arab Emirates',AF:'Afghanistan',AL:'Albania',AM:'Armenia',AO:'Angola'
               </div>
             </div>
             <div class="pdp-gender-icons" id="pdpGenderIcons" style="display:none;">
-              <div class="gender-icon female" id="genderFemale" title="For her"><img src="images/gender-female.png" alt="For her"></div>
-              <div class="gender-icon male" id="genderMale" title="For him"><img src="images/gender-male.png" alt="For him"></div>
-              <div class="gender-icon unisex" id="genderUnisex" title="For everyone"><img src="images/gender-unisex.png" alt="Unisex"></div>
+              <div class="gender-icon female" id="genderFemale" title="For her"><img src="images/gender-female.png" alt="For her"><span class="gender-label">For Her</span></div>
+              <div class="gender-icon male" id="genderMale" title="For him"><img src="images/gender-male.png" alt="For him"><span class="gender-label">For Him</span></div>
+              <div class="gender-icon unisex" id="genderUnisex" title="For everyone"><img src="images/gender-unisex.png" alt="Unisex"><span class="gender-label">Unisex</span></div>
             </div>
           </div>
           <div class="pdp-type" id="pdpType">Eau de Parfum · 50ml</div>
@@ -4939,18 +4962,10 @@ function renderShop(filter='all'){
   let list;
   if(filter==='all'){
     
-    const isMobile = window.innerWidth <= 768;
-    const typeGroups = isMobile ? [
+    // Home page "Shop All": just two picks — one Ladies, one Gentlemen (on every screen size)
+    const typeGroups = [
       ['ladies'],
       ['gentlemen']
-    ] : [
-      ['ladies'],
-      ['gentlemen'],
-      ['unisex'],
-      ['dupes','drops'],
-      ['creation','original'],
-      ['rollers'],
-      ['misk']
     ];
     const usedIds = new Set();
     list = typeGroups.map(types => {
@@ -5403,7 +5418,10 @@ function renderSectionGrid(gridId, types, emptyHTML, limit, mobileShowMoreAction
     return hardcodedMatch ? Object.assign({}, p, {id: hardcodedMatch.id}) : p;
   });
   if (!products.length) { el.innerHTML = emptyHTML; el.classList.remove('mobile-capped','desktop-capped'); return; }
-  if (limit) products = products.slice(0, limit);
+  // Home category sections: 4 products on desktop, 2 on mobile; "Show More" opens the Shop All page filtered to this category
+  var _showCount = (window.innerWidth <= 768) ? 2 : 4;
+  var _totalInSection = products.length;
+  products = products.slice(0, _showCount);
   el.innerHTML = products.map(function(p,i){
     var realPhoto = (Array.isArray(p.images)&&p.images[0]) ? p.images[0] : (p.imageData||null);
     var headerInner = realPhoto
@@ -5435,25 +5453,23 @@ function renderSectionGrid(gridId, types, emptyHTML, limit, mobileShowMoreAction
   el.querySelectorAll('.ppg-card').forEach(function(card){ if(window.observer) observer.observe(card); });
 
   
-  if (products.length > 2) {
-    el.classList.add('mobile-capped');
-    if (products.length > 4) el.classList.add('desktop-capped'); else el.classList.remove('desktop-capped');
+  el.classList.remove('mobile-capped','desktop-capped');
+  el.classList.toggle('single-item', products.length === 1); // lone product sits in the first spot, under the title
+  ['n-2','n-3','n-4'].forEach(function(c){ el.classList.remove(c); });
+  if (products.length >= 2) el.classList.add('n-' + Math.min(products.length, 4));
+  if (_totalInSection > _showCount) {
+    var _shopFilter = ({ladiesGrid:'ladies', gentlemenGrid:'gentlemen', unisexGrid:'unisex', dupesGrid:'dupes', creationGrid:'creation', rollersGrid:'rollers', miskGrid:'misk'})[gridId] || 'all';
     var wrap = document.createElement('div');
     wrap.id = gridId+'MobileMoreWrap';
     wrap.className = 'section-show-more-wrap';
+    wrap.style.display = 'block';
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'section-show-more-btn';
     btn.textContent = 'Show More';
-    if (typeof mobileShowMoreAction === 'function') {
-      btn.onclick = function(){ mobileShowMoreAction(); };
-    } else {
-      btn.onclick = function(){ el.classList.remove('mobile-capped','desktop-capped'); wrap.remove(); };
-    }
+    btn.onclick = function(){ if (window.openShopAll) window.openShopAll(_shopFilter); };
     wrap.appendChild(btn);
     el.insertAdjacentElement('afterend', wrap);
-  } else {
-    el.classList.remove('mobile-capped','desktop-capped');
   }
 }
 
@@ -5466,12 +5482,12 @@ function renderSectionGrids() {
   renderSectionGrid('rollersGrid',  ['rollers'],  '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#ccc;"><div style="width:60px;height:60px;margin:0 auto 12px;"><img src="images/Roler.svg" alt="Rollers" style="width:100%;height:100%;object-fit:contain;"></div><div style="font-family:Bangers,cursive;font-size:28px;letter-spacing:3px;">Coming Soon</div></div>', 4);
   var _rlAll = (window.firebaseProducts || []).filter(function(p){ return productHasAnyCategory(p, ['rollers']); });
   var _rlShowAllWrap = document.getElementById('rollersShowAllWrap');
-  if(_rlShowAllWrap) _rlShowAllWrap.style.display = (_rlAll.length > 4) ? '' : 'none';
+  if(_rlShowAllWrap) _rlShowAllWrap.style.display = 'none';
 
   renderSectionGrid('miskGrid',  ['misk'],  '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#ccc;"><div style="width:60px;height:60px;margin:0 auto 12px;"><img src="images/Musk.svg" alt="Musk" style="width:100%;height:100%;object-fit:contain;"></div><div style="font-family:Bangers,cursive;font-size:28px;letter-spacing:3px;">Coming Soon</div></div>', 4);
   var _mkAll = (window.firebaseProducts || []).filter(function(p){ return productHasAnyCategory(p, ['misk']); });
   var _mkShowAllWrap = document.getElementById('miskShowAllWrap');
-  if(_mkShowAllWrap) _mkShowAllWrap.style.display = (_mkAll.length > 4) ? '' : 'none';
+  if(_mkShowAllWrap) _mkShowAllWrap.style.display = 'none';
 }
 
 function filterShop(f,btn){
@@ -7635,7 +7651,8 @@ window._orderBy = orderBy;
       window._freeShipEnabled = !!d.freeShippingEnabled;
       window._freeShipThreshold = d.freeShippingThreshold || 0;
       if(window.updateOrderTotal) window.updateOrderTotal();
-    }
+      if(window.scentyHoliday) window.scentyHoliday(!!d.holidayTheme);   // Christmas / New Year vibes (admin switch)
+    } else if(window.scentyHoliday) window.scentyHoliday(false);
   }catch(e){ console.warn('Shipping settings load failed',e); }
 })();
 onSnapshot(collection(_db,'products'),(snap)=>{
@@ -8291,6 +8308,10 @@ window.pdpGalleryDestroy = pdpGalleryDestroy;
 <a class="wa-float-btn" href="https://api.whatsapp.com/send?phone=201080846080&text=" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
   <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.386.687 4.612 1.875 6.49L4 29l7.723-1.83a11.94 11.94 0 0 0 4.281.783h.005C22.64 27.953 28 22.58 28 15.949 28 9.318 22.635 3 16.004 3Zm0 21.94h-.004a9.9 9.9 0 0 1-5.05-1.386l-.362-.215-3.797.9.958-3.7-.236-.38a9.88 9.88 0 0 1-1.517-5.155c0-5.472 4.452-9.924 9.924-9.924.649 0 5.462.107 9.924 9.926 0 5.472-4.44 9.934-9.94 9.934Zm5.44-7.437c-.298-.15-1.764-.87-2.038-.97-.273-.099-.472-.149-.67.15-.198.298-.767.97-.94 1.169-.174.199-.348.224-.646.075-.298-.15-1.257-.463-2.395-1.478-.885-.789-1.483-1.764-1.657-2.062-.174-.298-.019-.46.13-.609.135-.134.298-.348.447-.522.15-.174.199-.298.298-.497.1-.199.05-.373-.025-.522-.075-.15-.67-1.617-.918-2.215-.242-.582-.487-.503-.67-.512l-.571-.01a1.096 1.096 0 0 0-.795.373c-.273.298-1.044 1.02-1.044 2.489 0 1.468 1.069 2.887 1.218 3.086.15.199 2.104 3.212 5.096 4.503.712.307 1.268.49 1.702.627.715.227 1.365.195 1.879.118.573-.086 1.764-.72 2.013-1.417.248-.696.248-1.293.174-1.417-.075-.124-.273-.198-.571-.348Z"/></svg>
 </a>
+<!-- COMMUNITY (FACEBOOK GROUP) FLOAT ICON -->
+<a class="community-float-btn" href="https://www.facebook.com/share/g/1C6S6rHm7Z/" target="_blank" rel="noopener" aria-label="Join our community on Facebook" title="Join our community">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round" d="M5 3h14a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 19 17h-8l-5 4.5V17H5a2.5 2.5 0 0 1-2.5-2.5v-9A2.5 2.5 0 0 1 5 3Z"/><circle cx="8" cy="10" r="1.4" fill="#111"/><circle cx="12" cy="10" r="1.4" fill="#111"/><circle cx="16" cy="10" r="1.4" fill="#111"/></svg>
+</a>
 
 <!-- OFFER COUNTDOWN FLOAT ICON (opens the same offer countdown shown on product pages) -->
 <div class="cd-float-wrap" id="cdFloatWrap" style="display:none;">
@@ -8434,6 +8455,11 @@ window.addEventListener('firebaseProductsLoaded', loadGlobalCountdownIcon);
     if(isOpen()){ window.closeMobileMenu(); return; }
     menu.classList.add('open'); back.classList.add('open'); burger.classList.add('open'); burger.setAttribute('aria-expanded','true');
   };
+  // every item opens the Shop All page, pre-filtered (Shop All = no filter)
+  window.mmShop=function(filter){
+    window.closeMobileMenu();
+    setTimeout(function(){ if(window.openShopAll) window.openShopAll(filter); },90);
+  };
   window.mmGo=function(id){
     window.closeMobileMenu();
     var el=document.getElementById(id);
@@ -8457,6 +8483,131 @@ window.addEventListener('firebaseProductsLoaded', loadGlobalCountdownIcon);
   },true);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') window.closeMobileMenu(); });
   window.addEventListener('resize',function(){ if(window.innerWidth>768) window.closeMobileMenu(); });
+})();
+</script>
+<script>
+(function(){
+  var wasMobile = window.innerWidth <= 768, timer;
+  window.addEventListener('resize', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      var isMobile = window.innerWidth <= 768;
+      if (isMobile !== wasMobile) { wasMobile = isMobile; if (window.renderSectionGrids) window.renderSectionGrids(); }
+    }, 200);
+  });
+})();
+</script>
+<script>
+/* ===== CHRISTMAS & NEW YEAR VIBES (snow, lights, Santa hat, greeting) — switched on/off from the admin ===== */
+(function(){
+  var KEY='scenty_holiday', on=false, canvas, ctx, raf=0, flakes=[], W=0, H=0, lights=null, toast=null, toastTimer=0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var st=document.createElement('style');
+  st.textContent =
+    '#xmasSnow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5000;}'+
+    '.xmas-lights{position:fixed;left:0;right:0;top:calc(var(--nav-h,72px) - 4px);height:30px;z-index:102;pointer-events:none;overflow:hidden;}'+
+    '.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:#2f5d3a;opacity:.85;}'+
+    '.xmas-lights i{position:absolute;display:block;width:9px;height:14px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;animation:xmasTwinkle 1.7s ease-in-out infinite alternate;}'+
+    '.xmas-lights i::before{content:"";position:absolute;left:50%;top:-4px;width:5px;height:5px;margin-left:-2.5px;background:#2b2b2b;border-radius:1px;}'+
+    '@keyframes xmasTwinkle{0%{opacity:.72;filter:brightness(.95) saturate(1.2);}100%{opacity:1;filter:brightness(1.15) saturate(1.3);}}'+
+    'body.holiday-on .nav-logo::before{content:"";position:absolute;left:-4px;top:-9px;width:30px;height:26px;z-index:3;pointer-events:none;transform:rotate(-16deg);'+
+      'background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 56\'%3E%3Cpath d=\'M6 48C8 20 26 4 50 8C46 18 50 34 58 48Z\' fill=\'%23e5253d\' stroke=\'%23111\' stroke-width=\'2.5\' stroke-linejoin=\'round\'/%3E%3Crect x=\'3\' y=\'43\' width=\'58\' height=\'12\' rx=\'6\' fill=\'%23fff\' stroke=\'%23111\' stroke-width=\'2.5\'/%3E%3Ccircle cx=\'52\' cy=\'8\' r=\'7\' fill=\'%23fff\' stroke=\'%23111\' stroke-width=\'2.5\'/%3E%3C/svg%3E") no-repeat center/contain;}'+
+    '.xmas-toast{position:fixed;left:14px;bottom:16px;z-index:160;display:flex;align-items:flex-end;gap:2px;pointer-events:none;}'+
+    '.xmas-santa{width:62px;height:70px;flex:none;transform:translateY(40px) scale(.6);opacity:0;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18));}'+
+    '.xmas-bubble{position:relative;margin-bottom:26px;display:flex;align-items:center;gap:8px;background:#fff;color:#111;border:2.5px solid #111;border-radius:18px;padding:8px 10px 8px 14px;font-family:"Bangers",cursive;font-size:20px;letter-spacing:1.5px;white-space:nowrap;box-shadow:3px 3px 0 var(--pink,#ff5fae);transform:scale(.3);opacity:0;transform-origin:0 70%;transition:transform .45s cubic-bezier(.34,1.56,.64,1) .25s,opacity .25s ease .25s;pointer-events:auto;}'+
+    '.xmas-bubble::before{content:"";position:absolute;left:-11px;bottom:10px;width:16px;height:16px;background:#fff;border-left:2.5px solid #111;border-bottom:2.5px solid #111;transform:rotate(45deg);border-bottom-left-radius:4px;}'+
+    '.xmas-toast.show .xmas-santa{transform:none;opacity:1;animation:xmasWave 2.4s ease-in-out 1s infinite;}'+
+    '.xmas-toast.show .xmas-bubble{transform:scale(1);opacity:1;}'+
+    '@keyframes xmasWave{0%,100%{transform:rotate(0);}50%{transform:rotate(-5deg) translateY(-2px);}}'+
+    '.xmas-bubble button{border:0;background:#111;color:#fff;width:22px;height:22px;border-radius:50%;font-size:12px;line-height:1;cursor:pointer;flex:none;}'+
+    '@media(max-width:768px){.xmas-lights i{width:8px;height:12px;}.xmas-toast{left:8px;bottom:12px;}.xmas-santa{width:52px;height:59px;}.xmas-bubble{font-size:17px;margin-bottom:22px;padding:6px 8px 6px 12px;}body.holiday-on .nav-logo::before{width:26px;height:22px;left:-5px;top:-9px;}}';
+  document.head.appendChild(st);
+
+  /* ---- twinkling lights under the header ---- */
+  var COLORS=['#ff3b6e','#ffd43b','#4cd964','#4aa8ff','#ff9f1c','#c77dff'];
+  function buildLights(){
+    if(lights) lights.remove();
+    lights=document.createElement('div'); lights.className='xmas-lights';
+    var step = window.innerWidth<=768 ? 30 : 40, n=Math.floor(window.innerWidth/step), i, b, c;
+    for(i=0;i<n;i++){
+      b=document.createElement('i'); c=COLORS[i%COLORS.length];
+      b.style.left=(i*step+step/2-4)+'px';
+      b.style.top=(5+Math.abs(Math.sin(i*Math.PI/5))*8)+'px';
+      b.style.background=c; b.style.boxShadow='0 0 9px 2px '+c;
+      b.style.animationDelay=(-Math.random()*1.7).toFixed(2)+'s';
+      lights.appendChild(b);
+    }
+    document.body.appendChild(lights);
+  }
+
+  /* ---- snow ---- */
+  function makeFlake(init){
+    return { x:Math.random()*W, y:init?Math.random()*H:-12, r:1.4+Math.random()*3.3, s:.5+Math.random()*1.3, ph:Math.random()*6.28, sw:.4+Math.random()*1.1, a:.7+Math.random()*.3 };
+  }
+  function resize(){
+    if(!canvas) return;
+    var d=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth; H=window.innerHeight;
+    canvas.width=W*d; canvas.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    var want=Math.round(Math.min(W<=768?45:95, W/13));
+    while(flakes.length<want) flakes.push(makeFlake(true));
+    if(flakes.length>want) flakes.length=want;
+    if(lights) buildLights();
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.ph+=0.012*f.sw; f.y+=f.s*(0.55+f.r*0.14); f.x+=Math.sin(f.ph)*0.55+0.12;
+      if(f.y>H+10||f.x>W+10){ flakes[i]=makeFlake(false); flakes[i].x=Math.random()*W; continue; }
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.2832);
+      ctx.fillStyle='rgba(255,255,255,'+f.a+')'; ctx.shadowColor='rgba(110,165,230,.85)'; ctx.shadowBlur=5; ctx.fill();
+      ctx.shadowBlur=0; ctx.lineWidth=.9; ctx.strokeStyle='rgba(140,185,235,'+(f.a*.85)+')'; ctx.stroke();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function startSnow(){
+    if(reduce) return;
+    if(!canvas){ canvas=document.createElement('canvas'); canvas.id='xmasSnow'; canvas.setAttribute('aria-hidden','true'); ctx=canvas.getContext('2d'); document.body.appendChild(canvas); }
+    canvas.style.display='block'; resize();
+    cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
+  }
+  function stopSnow(){ cancelAnimationFrame(raf); raf=0; if(canvas){ canvas.style.display='none'; } flakes=[]; }
+
+  /* ---- Santa + "Happy New Year": stays on screen until the visitor closes it (remembered for that visit) ---- */
+  function greet(){
+    try{ if(sessionStorage.getItem('scenty_santa_closed')==='1') return; }catch(e){}
+    if(toast) return;
+    toast=document.createElement('div'); toast.className='xmas-toast';
+    toast.innerHTML='<svg class="xmas-santa" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="32" cy="44" rx="17" ry="15" fill="#ffd9b8" stroke="#111" stroke-width="2.5"/><circle cx="25" cy="41" r="1.9" fill="#111"/><circle cx="39" cy="41" r="1.9" fill="#111"/><circle cx="21" cy="46" r="3" fill="#ff8aa8" opacity=".6"/><circle cx="43" cy="46" r="3" fill="#ff8aa8" opacity=".6"/><path d="M15 45C15 69 49 69 49 45C44 52 38 54 32 54C26 54 20 52 15 45Z" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="32" cy="49" rx="9" ry="4" fill="#fff" stroke="#111" stroke-width="2.5"/><circle cx="32" cy="45" r="3.2" fill="#ff8a8a" stroke="#111" stroke-width="1.8"/><path d="M11 28C12 8 34 -1 52 7C47 15 50 23 54 29Z" fill="#e5253d" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><rect x="7" y="25" width="50" height="11" rx="5.5" fill="#fff" stroke="#111" stroke-width="2.5"/><circle cx="53" cy="7" r="6" fill="#fff" stroke="#111" stroke-width="2.5"/></svg><div class="xmas-bubble"><span>Happy New Year! 🎉</span><button type="button" aria-label="Close">×</button></div>';
+    toast.querySelector('button').onclick=function(){ hideToast(true); };
+    document.body.appendChild(toast);
+    var _t=toast; setTimeout(function(){ if(toast===_t) _t.classList.add('show'); },1200);
+  }
+  function hideToast(byVisitor){
+    if(byVisitor===true){ try{ sessionStorage.setItem('scenty_santa_closed','1'); }catch(e){} }
+    if(!toast) return; var t=toast; toast=null; t.classList.remove('show'); setTimeout(function(){ t.remove(); },450);
+  }
+
+  window.scentyHoliday=function(v){
+    v=!!v;
+    try{ localStorage.setItem(KEY, v?'1':'0'); }catch(e){}
+    if(v===on) return;
+    on=v;
+    document.body.classList.toggle('holiday-on', on);
+    if(on){ buildLights(); startSnow(); greet(); }
+    else { stopSnow(); if(lights){ lights.remove(); lights=null; } hideToast(); }
+  };
+
+  window.addEventListener('resize', function(){ if(on) resize(); });
+  document.addEventListener('visibilitychange', function(){
+    if(!on||reduce||!canvas) return;
+    if(document.hidden){ cancelAnimationFrame(raf); raf=0; } else if(!raf){ raf=requestAnimationFrame(frame); }
+  });
+
+  // show it straight away from the last known state, then the admin setting confirms it
+  try{ if(localStorage.getItem(KEY)==='1') window.scentyHoliday(true); }catch(e){}
 })();
 </script>
 </body>

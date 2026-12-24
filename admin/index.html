@@ -728,6 +728,7 @@ async function loadShippingThreshold(){
     document.getElementById('freeShipToggle').checked = enabled;
     document.getElementById('freeShipThreshold').value = d.freeShippingThreshold || '';
     document.getElementById('freeShipThreshold').disabled = !enabled;
+    const _ht = document.getElementById('holidayThemeToggle'); if(_ht) _ht.checked = !!d.holidayTheme;
   }catch(e){ console.warn('loadShippingThreshold error',e); }
 }
 window.toggleFreeShipEnabled = function(){
@@ -740,6 +741,15 @@ window.saveShippingThreshold = async function(){
   try{
     await setDoc(doc(db,'settings','shipping'), { freeShippingEnabled: enabled, freeShippingThreshold: threshold||0 }, { merge:true });
     showToast(enabled ? '✅ Flash sale free shipping enabled!' : '✅ Saved (disabled)');
+  }catch(e){ showToast('❌ Error: '+e.message); }
+};
+
+// ===== CHRISTMAS & NEW YEAR VIBES SWITCH =====
+window.saveHolidayTheme = async function(){
+  const on = document.getElementById('holidayThemeToggle').checked;
+  try{
+    await setDoc(doc(db,'settings','shipping'), { holidayTheme: on }, { merge:true });
+    showToast(on ? '🎄 Christmas & New Year vibes are ON' : '✅ Saved (off)');
   }catch(e){ showToast('❌ Error: '+e.message); }
 };
 
@@ -2206,6 +2216,19 @@ tr:hover td{background:rgba(255,255,255,0.03);}
               <input class="mf-input" id="freeShipThreshold" type="number" min="1" placeholder="e.g. 1500" disabled>
             </div>
             <button class="add-btn" style="margin:0;height:44px;" onclick="saveShippingThreshold()">Save</button>
+          </div>
+        </div>
+
+        <!-- CHRISTMAS & NEW YEAR VIBES -->
+        <div class="settings-card" style="grid-column:1/-1;">
+          <div class="settings-card-title">🎄 Christmas &amp; New Year vibes</div>
+          <div class="settings-card-sub">Turns on snowfall, twinkling lights under the header, a Santa hat on the logo and a "Merry Christmas &amp; Happy New Year" greeting on the whole website. Switch it off any time and the site goes back to normal.</div>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:800;color:var(--text);">
+              <input type="checkbox" id="holidayThemeToggle" style="width:18px;height:18px;cursor:pointer;">
+              Enable Christmas &amp; New Year vibes
+            </label>
+            <button class="add-btn" style="margin:0;height:44px;" onclick="saveHolidayTheme()">Save</button>
           </div>
         </div>
 
